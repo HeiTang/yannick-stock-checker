@@ -1,12 +1,18 @@
 # Station coords report
 
-Total: **98** · ❌ Unresolved / invalid: 0 · 🔍 Candidates — not independently verified: 0 · ✅ Verified reference points: 98
+Total: **99** · ❌ Unresolved / invalid: 1 · 🔍 Candidates — not independently verified: 0 · ✅ Verified reference points: 98
 
 核對的是參考地點身分，不代表室內販賣機精確位置。台灣 bbox 僅為數值防線，不是正確性證明。
 精度：`entrance`＝車站出入口；`station`＝站體／站中心；`store`＝門市 POI；`address`＝門牌。
 未指定出口時使用代表出口；南港 2A 僅有出口 2 參考，高捷使用站中心。距離是直線近似。
 高捷 O1 在市府資料仍列舊名西子灣，已依[高捷站點頁](https://www.krtc.com.tw/Guide/station_map?id=71b56722a4654c95ad24e82e35754492)核對為哈瑪星；RK1 使用 OSM 捷運站體點，依[高捷官方地址](https://www.krtc.com.tw/Guide/station_info?n=RK1)核對中山北路站址。
 
+
+## ❌ Unresolved / invalid (1)
+
+| TID／站點 | 地址 | 座標／地圖 | 來源參考 | 精度 | 核對日期 |
+|---|---|---|---|---|---|
+| `F7D4C90F098C86` 永康東門店 | 台北市大安區信義路二段184號 | — | — | — | 未核對 |
 
 ## ✅ Verified reference points (98)
 
