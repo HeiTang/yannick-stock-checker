@@ -1,6 +1,6 @@
 # Station coords report
 
-Total: **99** · ❌ Unresolved / invalid: 1 · 🔍 Candidates — not independently verified: 0 · ✅ Verified reference points: 98
+Total: **99** · ❌ Unresolved / invalid: 0 · 🔍 Candidates — not independently verified: 0 · ✅ Verified reference points: 99
 
 核對的是參考地點身分，不代表室內販賣機精確位置。台灣 bbox 僅為數值防線，不是正確性證明。
 精度：`entrance`＝車站出入口；`station`＝站體／站中心；`store`＝門市 POI；`address`＝門牌。
@@ -8,13 +8,7 @@ Total: **99** · ❌ Unresolved / invalid: 1 · 🔍 Candidates — not independ
 高捷 O1 在市府資料仍列舊名西子灣，已依[高捷站點頁](https://www.krtc.com.tw/Guide/station_map?id=71b56722a4654c95ad24e82e35754492)核對為哈瑪星；RK1 使用 OSM 捷運站體點，依[高捷官方地址](https://www.krtc.com.tw/Guide/station_info?n=RK1)核對中山北路站址。
 
 
-## ❌ Unresolved / invalid (1)
-
-| TID／站點 | 地址 | 座標／地圖 | 來源參考 | 精度 | 核對日期 |
-|---|---|---|---|---|---|
-| `F7D4C90F098C86` 永康東門店 | 台北市大安區信義路二段184號 | — | — | — | 未核對 |
-
-## ✅ Verified reference points (98)
+## ✅ Verified reference points (99)
 
 | TID／站點 | 地址 | 座標／地圖 | 來源參考 | 精度 | 核對日期 |
 |---|---|---|---|---|---|
@@ -79,6 +73,7 @@ Total: **99** · ❌ Unresolved / invalid: 1 · 🔍 Candidates — not independ
 | `F7D4CA4F05528C` 橘線-衛武營站(試營運中，12/1正式開幕) | 高雄市苓雅區中正一路2號B1(橘線O10/近4號出口) | [22.6250859, 120.3410901](https://www.google.com/maps/search/?api=1&query=22.62508586,120.3410901) | [O10 衛武營](https://openapi.kcg.gov.tw/Api/Service/Get/4278fc6a-c3ea-4192-8ce0-40f00cdb40dd) | station | 2026-11-26 |
 | `F7D4C55B1AB7DC` 橘線-鳳山西站(試營運中，12/1正式開幕) | 高雄市鳳山區自由路281號1F(橘線O11/近1號出口) | [22.6253037, 120.3483428](https://www.google.com/maps/search/?api=1&query=22.62530373,120.3483428) | [O11 鳳山西站](https://openapi.kcg.gov.tw/Api/Service/Get/4278fc6a-c3ea-4192-8ce0-40f00cdb40dd) | station | 2026-11-26 |
 | `F7D4CA5005B800` 橘線-鹽埕埔站(試營運中，12/1正式開幕) | 高雄市鹽埕區大勇路96號B1(橘線O2/近3號出口) | [22.6235014, 120.2837767](https://www.google.com/maps/search/?api=1&query=22.62350135,120.2837767) | [O2 鹽埕埔](https://openapi.kcg.gov.tw/Api/Service/Get/4278fc6a-c3ea-4192-8ce0-40f00cdb40dd) | station | 2026-11-26 |
+| `F7D4C90F098C86` 永康東門店 | 台北市大安區信義路二段184號 | [25.0335438, 121.5298047](https://www.google.com/maps/search/?api=1&query=25.0335438,121.5298047) | [臺北市政府民政局門牌位置數值資料](https://data.taipei/dataset/detail?id=b7c8e724-1e98-45ee-a0bd-f3840623ed97) | address | 2026-12-01 |
 | `F638C39405D3A4` 淡水信義線-中山站 | 103014臺北市大同區南京西路16號 | [25.0524140, 121.5203030](https://www.google.com/maps/search/?api=1&query=25.052414,121.520303) | [中山站出口1](https://data.taipei/api/dataset/cfa4778c-62c1-497b-b704-756231de348b/resource/307a7f61-e302-4108-a817-877ccbfca7c1/download) | entrance | 2026-09-11 |
 | `F7D4C4A21670E1` 淡水信義線-信義安和站 | 臺北市大安區信義路4段212之1號B1(出口1) | [25.0333770, 121.5526020](https://www.google.com/maps/search/?api=1&query=25.033377,121.552602) | [信義安和站出口1](https://data.taipei/api/dataset/cfa4778c-62c1-497b-b704-756231de348b/resource/307a7f61-e302-4108-a817-877ccbfca7c1/download) | entrance | 2026-09-11 |
 | `F7D4C3D7144228` 淡水信義線-劍潭站 | 臺北市士林區中山北路5段65號(出口1) | [25.0850300, 121.5251750](https://www.google.com/maps/search/?api=1&query=25.08503,121.525175) | [劍潭站出口1](https://data.taipei/api/dataset/cfa4778c-62c1-497b-b704-756231de348b/resource/307a7f61-e302-4108-a817-877ccbfca7c1/download) | entrance | 2026-09-11 |

@@ -1002,10 +1002,14 @@
   },
   "F7D4C90F098C86": {
     "address": "台北市大安區信義路二段184號",
-    "lat": null,
-    "lng": null,
+    "lat": 25.0335438,
+    "lng": 121.5298047,
     "name": "永康東門店",
-    "resolved_at": null
+    "precision": "address",
+    "resolved_at": "2026-12-01",
+    "source_name": "臺北市政府民政局門牌位置數值資料",
+    "source_url": "https://data.taipei/dataset/detail?id=b7c8e724-1e98-45ee-a0bd-f3840623ed97",
+    "verified_at": "2026-12-01"
   },
   "F7D4C98C0803DE": {
     "address": "高雄市前鎮區翠亨北路225號B1(紅線R5/近1號出口電話亭旁)",
