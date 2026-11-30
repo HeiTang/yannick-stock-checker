@@ -6,6 +6,7 @@
 import { accentFor, flavorOf, type ProductSummary } from './products.ts';
 import { icon, type IconName } from './icon.ts';
 import { escapeHtml } from './utils.ts';
+import { stationNameHtml } from './stationName.ts';
 import { track } from './analytics.ts';
 import { patchQueryPart } from './queryPanel.ts';
 import { GEOLOCATION_OPTIONS, STATUS_REFRESH_INTERVAL_MS } from '../config.ts';
@@ -478,7 +479,7 @@ export async function initQueryConsole(opts: InitOptions = {}): Promise<QueryHan
     if (missing.length === 0) return;
     $resultList.innerHTML += missing.map((f) => `<div class="yt-result-row">
       <div class="yt-result"><span class="yt-result-text">
-        <span class="yt-result-name">${escapeHtml(f.name)}</span>
+        <span class="yt-result-name">${f.view === 'stations' ? stationNameHtml(f.name) : escapeHtml(f.name)}</span>
         <span class="yt-result-flavor">目前無法查詢</span>
       </span></div>${favoriteButton(f.view, f.id, f.name)}</div>`).join('');
   }
@@ -628,7 +629,7 @@ export async function initQueryConsole(opts: InitOptions = {}): Promise<QueryHan
                   ${selectionAria(Boolean(active))}></button>
             ${favoriteButton('stations', s.station_id, s.station_name)}
             <span class="yt-result-text">
-              <span class="yt-result-name">${escapeHtml(s.station_name)}</span>
+              <span class="yt-result-name">${stationNameHtml(s.station_name)}</span>
               <span class="yt-result-flavor">${escapeHtml(s.branch_name)}</span>
               <span class="yt-result-flavor">${escapeHtml(s.station_addr)}</span>
             </span>
@@ -669,14 +670,14 @@ export async function initQueryConsole(opts: InitOptions = {}): Promise<QueryHan
     $detailRows.style.minHeight = busy ? '120px' : '';
   }
 
-  function setDetailHeading(title: string, subtitle: string): void {
-    patchQueryPart($detailHead, `<div style="min-width:0"><div class="yt-panel-title">${escapeHtml(title)}</div><div class="yt-panel-sub">${escapeHtml(subtitle)}</div></div>`);
+  function setDetailHeading(title: string, subtitle: string, isStation = false): void {
+    patchQueryPart($detailHead, `<div style="min-width:0"><div class="yt-panel-title">${isStation ? stationNameHtml(title) : escapeHtml(title)}</div><div class="yt-panel-sub">${escapeHtml(subtitle)}</div></div>`);
     $detailHead.hidden = false;
   }
 
   function prepareDetail(key: string, title: string, subtitle: string | undefined, loading: boolean): void {
     const changed = displayedDetailKey !== key;
-    setDetailHeading(title, subtitle ?? (changed ? '' : $detailHead.querySelector('.yt-panel-sub')?.textContent ?? ''));
+    setDetailHeading(title, subtitle ?? (changed ? '' : $detailHead.querySelector('.yt-panel-sub')?.textContent ?? ''), key.startsWith('station:'));
     if (changed) {
       displayedDetailKey = key;
       $detailRows.scrollTop = 0;
@@ -781,7 +782,7 @@ export async function initQueryConsole(opts: InitOptions = {}): Promise<QueryHan
           <div class="yt-srow-photo">${icon('map-pin', { size: 18, weight: 'fill' })}</div>
           <div class="yt-srow-meta">
             <div class="yt-srow-branch">${escapeHtml(s.branch_name)}</div>
-            <div class="yt-srow-name">${escapeHtml(s.station_name)}</div>
+            <div class="yt-srow-name">${stationNameHtml(s.station_name)}</div>
             <div class="yt-srow-addr">${escapeHtml(s.station_addr)}</div>
           </div>
           <div class="yt-srow-right">
