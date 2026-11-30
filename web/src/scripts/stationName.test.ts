@@ -18,11 +18,11 @@ describe('station names', () => {
     '門市(試營運中，開幕日未定)',
     '門市(試營運中，12/1正式開幕)一樓',
   ])('preserves %s', (rawName) => {
-    expect(stationNameHtml(rawName)).toBe(rawName);
+    expect(stationNameHtml(rawName)).toBe(`<span class="yt-station-name">${rawName}</span>`);
   });
 
   it('escapes upstream names with and without an opening notice', () => {
-    expect(stationNameHtml('<img src=x>')).toBe('&lt;img src=x&gt;');
+    expect(stationNameHtml('<img src=x>')).toBe('<span class="yt-station-name">&lt;img src=x&gt;</span>');
     expect(stationNameHtml('<img src=x>(試營運中，12/1正式開幕)')).toContain('&lt;img src=x&gt;');
   });
 });
