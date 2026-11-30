@@ -6,7 +6,7 @@
 import { accentFor, flavorOf, type ProductSummary } from './products.ts';
 import { icon, type IconName } from './icon.ts';
 import { escapeHtml } from './utils.ts';
-import { stationNameHtml } from './stationName.ts';
+import { stationDisplayName, stationNameHtml } from './stationName.ts';
 import { track } from './analytics.ts';
 import { patchQueryPart } from './queryPanel.ts';
 import { GEOLOCATION_OPTIONS, STATUS_REFRESH_INTERVAL_MS } from '../config.ts';
@@ -451,7 +451,7 @@ export async function initQueryConsole(opts: InitOptions = {}): Promise<QueryHan
 
   function favoriteButton(view: ViewMode, id: string, name: string): string {
     const saved = isFavorite(view, id);
-    const label = `${saved ? '取消收藏' : '加入我的最愛'}：${name}`;
+    const label = `${saved ? '取消收藏' : '加入我的最愛'}：${view === 'stations' ? stationDisplayName(name) : name}`;
     return `<button class="yt-favorite" type="button" style="--yt-favorite-accent:${view === 'products' ? accentFor(name) : 'var(--yt-brand)'}" data-favorite="${escapeHtml(id)}"
       data-favorite-view="${view}" aria-pressed="${saved}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${STAR_PATH}"/></svg>
@@ -625,7 +625,7 @@ export async function initQueryConsole(opts: InitOptions = {}): Promise<QueryHan
           <div class="yt-station-card yt-query-item">
           <div class="yt-result yt-choice${active}">
           <button class="yt-result yt-choice-trigger" type="button" data-tid="${escapeHtml(s.station_id)}"
-                  aria-label="${escapeHtml(s.station_name)}，${escapeHtml(s.station_addr)}"
+                  aria-label="${escapeHtml(stationDisplayName(s.station_name))}，${escapeHtml(s.station_addr)}"
                   ${selectionAria(Boolean(active))}></button>
             ${favoriteButton('stations', s.station_id, s.station_name)}
             <span class="yt-result-text">
