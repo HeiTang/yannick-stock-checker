@@ -25,6 +25,12 @@ describe('station names', () => {
     expect(stationDisplayName('門市(一樓)(試營運中，12/1正式開幕)')).toBe('門市(一樓)');
   });
 
+  it('uses a fallback name when a recognized notice follows only whitespace', () => {
+    const rawName = ' 　(試營運中，12/1正式開幕)';
+    expect(stationDisplayName(rawName)).toBe('站名未提供');
+    expect(stationNameHtml(rawName)).toBe('<span class="yt-station-name">站名未提供</span>');
+  });
+
   it('escapes upstream names with and without an opening notice', () => {
     expect(stationNameHtml('<img src=x>')).toBe('<span class="yt-station-name">&lt;img src=x&gt;</span>');
     expect(stationNameHtml('<img src=x>(試營運中，12/1正式開幕)')).toBe('<span class="yt-station-name">&lt;img src=x&gt;</span>');
